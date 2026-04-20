@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>التعدين والطاقة والصناعة في قارة إفريقيا</title>
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --bg1:#0a0e27;--bg2:#211740;--bg3:#2d1b4e;
+  --card-bg:rgba(255,255,255,.07);--card-hover:rgba(255,255,255,.12);
+  --text1:#f0f0ff;--text2:#c0c0d8;--accent:#00d4ff;--accent2:#7c3aed;
+  --border:rgba(0,212,255,.18);--glow:rgba(0,212,255,.35);
+  --shadow:rgba(0,0,0,.35);--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--blue:#3b82f6;
+  --grad1:linear-gradient(135deg,#00706E,#211740);
+  --grad2:linear-gradient(135deg,#667eea,#764ba2);
+  --grad-title:linear-gradient(90deg,#00d4ff,#7c3aed,#f472b6,#00d4ff);
+  --opt-bg:rgba(255,255,255,.06);--opt-hover:rgba(255,255,255,.12);
+  --tbl-head:rgba(0,212,255,.13);--tbl-row:rgba(255,255,255,.03);--tbl-alt:rgba(255,255,255,.06);
+  --def-bg:linear-gradient(135deg,rgba(0,112,110,.18),rgba(33,23,64,.25));
+  --def-bdr:#00706E;--stat-bg:linear-gradient(135deg,rgba(0,212,255,.08),rgba(124,58,237,.08));
+  --notif-bg:rgba(10,14,39,.95);--notif-txt:#fff;
+  --wm-color:rgba(255,255,255,.045);
+}
+body.light-mode {
+  --bg1:#f4f8ff;--bg2:#e9f1ff;--bg3:#ffffff;
+  --card-bg:rgba(255,255,255,.92);--card-hover:#fff;
+  --text1:#1a1a2e;--text2:#4a4a6a;--accent:#00706E;--accent2:#7c3aed;
+  --border:rgba(0,112,110,.18);--glow:rgba(0,112,110,.28);
+  --shadow:rgba(0,0,0,.08);
+  --opt-bg:rgba(0,112,110,.05);--opt-hover:rgba(0,112,110,.12);
+  --tbl-head:rgba(0,112,110,.1);--tbl-row:rgba(0,0,0,.02);--tbl-alt:rgba(0,0,0,.04);
+  --def-bg:linear-gradient(135deg,rgba(0,112,110,.07),rgba(233,241,255,.5));
+  --notif-bg:rgba(255,255,255,.97);--notif-txt:#1a1a2e;
+  --wm-color:rgba(0,0,0,.04);
+}
+
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Cairo',Arial,sans-serif;
+  background:var(--bg1);color:var(--text1);
+  transition:background .4s,color .4s;
+  overflow-x:hidden;line-height:1.9;
+  -webkit-user-select:none;user-select:none;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:rgba(0,0,0,.05)}
+::-webkit-scrollbar-thumb{background:var(--glow);border-radius:4px}
+
+/* ===== DESKTOP BLOCK ===== */
+#desktopBlock{
+  display:none;position:fixed;inset:0;z-index:999999;
+  background:linear-gradient(135deg,#0a0e27,#211740);
+  align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;padding:40px;
+}
+#desktopBlock .db-icon{font-size:80px;margin-bottom:20px;animation:pulse 2s infinite}
+#desktopBlock h2{font-size:2em;color:#00d4ff;margin-bottom:12px;font-family:Arial,sans-serif}
+#desktopBlock p{color:#c0c0d8;font-size:1.1em;font-family:Arial,sans-serif}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+@media(min-width:768px){
+  #desktopBlock{display:flex}
+  #appWrapper{display:none}
+}
+
+/* ===== WATERMARK ===== */
+#watermark{
+  position:fixed;inset:0;pointer-events:none;z-index:9998;
+  overflow:hidden;
+}
+.wm-row{
+  display:flex;gap:60px;white-space:nowrap;
+  transform:rotate(-35deg);margin:-60px -100px;
+  line-height:1;
+}
+.wm-item{
+  font-size:16px;font-weight:700;color:var(--wm-color);
+  padding:40px 20px;letter-spacing:2px;
+  font-family:Arial,sans-serif;
+  transition:color .4s;
+}
+
+/* ===== SCREENS ===== */
+#loginScreen,#welcomeScreen,#mainApp{
+  position:fixed;inset:0;z-index:1000;
+  display:none;overflow-y:auto;
+  background:var(--bg1);
+}
+#loginScreen.active,#welcomeScreen.active,#mainApp.active{display:block}
+
+/* ===== LOGIN SCREEN ===== */
+#loginScreen{
+  display:none;
+  background:linear-gradient(135deg,#0a0e27,#211740,#2d1b4e);
+}
+.login-wrapper{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:30px 20px;flex-direction:column;
+}
+.login-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(0,212,255,.2);
+  border-radius:22px;padding:36px 28px;
+  width:100%;max-width:380px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+  text-align:center;
+}
+.login-logo{font-size:52px;margin-bottom:14px}
+.login-title{
+  font-size:1.4em;font-weight:900;
+  background:linear-gradient(90deg,#00d4ff,#7c3aed);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:6px;
+}
+.login-sub{color:#c0c0d8;font-size:.92em;margin-bottom:26px}
+.login-label{
+  display:block;text-align:right;color:#c0c0d8;
+  font-size:.88em;margin-bottom:7px;font-weight:600;
+}
+.login-input{
+  width:100%;padding:13px 16px;border-radius:11px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(0,212,255,.22);
+  color:#f0f0ff;font-size:15px;font-family:'Cairo',Arial,sans-serif;
+  outline:none;transition:border .3s;margin-bottom:18px;
+  letter-spacing:2px;text-align:center;
+}
+.login-input:focus{border-color:#00d4ff;background:rgba(0,212,255,.06)}
+.login-btn{
+  width:100%;padding:14px;border-radius:11px;
+  background:linear-gradient(135deg,#00d4ff,#7c3aed);
+  color:#fff;border:none;font-size:16px;font-weight:700;
+  font-family:'Cairo',Arial,sans-serif;cursor:pointer;
+  transition:all .3s;box-shadow:0 6px 20px rgba(0,212,255,.3);
+}
+.login-btn:active{transform:scale(.97)}
+.login-err{
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);
+  border-radius:9px;padding:10px 14px;color:#ef4444;
+  font-size:.88em;margin-top:12px;display:none;
+}
+.login-err.show{display:block}
+
+/* ===== WELCOME SCREEN ===== */
+#welcomeScreen{
+  background:linear-gradient(135deg,#0a0e27,#211740,#2d1b4e);
+}
+.welcome-wrapper{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:30px 20px;flex-direction:column;
+}
+.welcome-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(0,212,255,.2);
+  border-radius:22px;padding:36px 28px;width:100%;max-width:380px;
+  text-align:center;backdrop-filter:blur(14px);
+}
+.welcome-icon{font-size:56px;margin-bottom:14px}
+.welcome-title{
+  font-size:1.5em;font-weight:900;color:#00d4ff;margin-bottom:8px;
+}
+.welcome-sub{color:#c0c0d8;font-size:.92em;margin-bottom:22px}
+.name-input{
+  width:100%;padding:13px 16px;border-radius:11px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(0,212,255,.22);
+  color:#f0f0ff;font-size:15px;font-family:'Cairo',Arial,sans-serif;
+  outline:none;transition:border .3s;margin-bottom:18px;text-align:center;
+}
+.name-input:focus{border-color:#00d4ff}
+.welcome-btn{
+  width:100%;padding:14px;border-radius:11px;
+  background:linear-gradient(135deg,#00706E,#7c3aed);
+  color:#fff;border:none;font-size:16px;font-weight:700;
+  font-family:'Cairo',Arial,sans-serif;cursor:pointer;transition:all .3s;
+}
+.welcome-btn:active{transform:scale(.97)}
+
+/* ===== PROGRESS BAR ===== */
+#progressBar{
+  position:fixed;top:0;left:0;width:0%;height:4px;
+  background:linear-gradient(90deg,#00d4ff,#7c3aed);
+  z-index:10001;transition:width .3s;
+  box-shadow:0 0 10px rgba(0,212,255,.5);
+}
+
+/* ===== TOP BAR ===== */
+#topBar{
+  position:fixed;top:0;left:0;right:0;height:58px;
+  background:var(--bg1);border-bottom:1px solid var(--border);
+  z-index:10000;display:flex;align-items:center;
+  justify-content:space-between;padding:0 14px;
+  transition:background .4s;
+}
+#scoreCounter{
+  background:var(--card-bg);border:1px solid var(--border);
+  padding:6px 14px;border-radius:50px;
+  font-weight:700;font-size:12px;color:var(--accent);
+  display:flex;align-items:center;gap:5px;
+}
+.top-bar-center{
+  font-size:12px;color:var(--text2);font-weight:700;
+  max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#themeToggle{
+  width:42px;height:42px;border-radius:50%;
+  border:2px solid var(--border);background:var(--card-bg);
+  cursor:pointer;display:flex;align-items:center;
+  justify-content:center;font-size:19px;transition:all .4s;
+}
+#themeToggle:active{transform:rotate(180deg) scale(1.1)}
+
+/* ===== NOTIFICATION ===== */
+#notification{
+  position:fixed;top:68px;right:14px;left:14px;
+  padding:11px 18px;border-radius:12px;z-index:99999;
+  font-weight:600;font-size:13px;opacity:0;
+  transform:translateY(-20px);transition:all .4s;
+  pointer-events:none;background:var(--notif-bg);
+  color:var(--notif-txt);border:1px solid var(--border);
+  box-shadow:0 6px 22px var(--shadow);text-align:center;
+}
+#notification.show{opacity:1;transform:translateY(0)}
+
+/* ===== SCROLL TOP ===== */
+#scrollTop{
+  position:fixed;bottom:80px;left:16px;width:44px;height:44px;
+  border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;border:none;cursor:pointer;z-index:10000;
+  display:none;align-items:center;justify-content:center;
+  font-size:18px;transition:all .3s;
+  box-shadow:0 4px 14px rgba(124,58,237,.4);
+}
+
+/* ===== PARTICLES ===== */
+#particles{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;opacity:.5;
+}
+.particle{position:absolute;border-radius:50%;animation:fp linear infinite}
+@keyframes fp{
+  0%{transform:translateY(100vh) rotate(0);opacity:0}
+  10%{opacity:1}90%{opacity:1}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0}
+}
+
+/* ===== BOTTOM NAV ===== */
+#bottomNav{
+  position:fixed;bottom:0;left:0;right:0;height:62px;
+  background:var(--bg1);border-top:1px solid var(--border);
+  z-index:10000;display:flex;align-items:center;justify-content:space-around;
+  transition:background .4s;
+}
+.nav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:none;border:none;cursor:pointer;padding:8px 12px;
+  color:var(--text2);font-size:10px;font-family:'Cairo',Arial,sans-serif;
+  transition:all .3s;border-radius:12px;min-width:56px;
+}
+.nav-btn.active{color:var(--accent)}
+.nav-btn.active .nav-icon{transform:translateY(-3px)}
+.nav-icon{font-size:20px;transition:transform .3s}
+
+/* ===== SIDE MENU ===== */
+#sideMenuOverlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  z-index:20000;display:none;
+  backdrop-filter:blur(4px);
+}
+#sideMenuOverlay.open{display:block}
+#sideMenu{
+  position:fixed;right:-280px;top:0;bottom:0;width:280px;
+  background:var(--bg2);border-left:1px solid var(--border);
+  z-index:20001;transition:right .35s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;padding:24px 0 80px;
+}
+#sideMenu.open{right:0}
+.side-header{padding:14px 20px 18px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.side-title{font-size:1.1em;font-weight:800;color:var(--accent);margin-bottom:4px}
+.side-sub{font-size:.82em;color:var(--text2)}
+.side-item{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 20px;cursor:pointer;transition:background .2s;
+  color:var(--text2);font-size:.93em;
+}
+.side-item:active{background:var(--card-bg)}
+.side-item-icon{font-size:20px;min-width:26px}
+.side-close{
+  position:absolute;top:16px;left:16px;
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:50%;width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:16px;color:var(--text1);
+}
+
+/* ===== MAIN CONTENT ===== */
+#mainContent{padding:70px 14px 80px;position:relative;z-index:1}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;padding:36px 20px;margin-bottom:24px;
+  background:var(--grad1);border-radius:20px;
+  border:1px solid var(--border);position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(circle,rgba(0,212,255,.07) 0%,transparent 70%);
+  animation:hg 8s ease-in-out infinite;
+}
+@keyframes hg{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-15px)}}
+.hero-badge{
+  display:inline-block;background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;padding:5px 16px;border-radius:50px;
+  font-size:12px;font-weight:700;margin-bottom:12px;
+}
+.hero h1{
+  font-size:1.55em;font-weight:900;
+  background:var(--grad-title);background-size:300% 100%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:ts 4s linear infinite;margin-bottom:8px;
+}
+@keyframes ts{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.hero p{color:var(--text2);font-size:13px}
+.student-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.3);
+  border-radius:50px;padding:5px 16px;color:#00d4ff;font-size:13px;font-weight:700;
+}
+
+/* ===== IMAGE PLACEHOLDERS ===== */
+.img-placeholder{width:100%;overflow:hidden;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border)}
+.img-placeholder img{width:100%;object-fit:cover;display:block;border-radius:14px}
+.img-placeholder-hero{height:180px}
+.img-placeholder-card{height:140px}
+.img-placeholder-thumb{height:100px}
+.img-placeholder-wide{height:160px}
+
+/* ===== SECTIONS ===== */
+.section{
+  margin-bottom:28px;opacity:0;
+  transform:translateY(24px);transition:all .6s;
+}
+.section.visible{opacity:1;transform:translateY(0)}
+.section-header{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  padding:13px 16px;background:var(--card-bg);
+  border-radius:14px;border:1px solid var(--border);
+  border-right:4px solid var(--accent);
+}
+.section-icon{font-size:24px;min-width:32px;text-align:center}
+.section-header h2{font-size:1.2em;font-weight:800;color:var(--accent)}
+.sub-header{
+  display:flex;align-items:center;gap:8px;
+  margin:16px 0 10px;padding:8px 14px;
+  background:var(--card-bg);border-radius:10px;
+  border:1px solid var(--border);border-right:3px solid var(--accent2);
+}
+.sub-header h3{font-size:1em;font-weight:700;color:#c084fc}
+body.light-mode .sub-header h3{color:#7c3aed}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:14px;padding:16px;margin-bottom:12px;transition:all .3s;
+}
+.card:active{background:var(--card-hover);border-color:var(--glow)}
+.card p,.card li{color:var(--text2);line-height:2}
+.card strong,.card b{color:var(--accent)}
+
+/* ===== INTERACTIVE CARDS ===== */
+.interactive-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.i-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:13px;padding:14px 10px;text-align:center;
+  cursor:pointer;transition:all .3s;
+}
+.i-card:active{transform:scale(.97);border-color:var(--glow)}
+.i-card-icon{font-size:28px;margin-bottom:6px}
+.i-card-title{font-size:.85em;font-weight:700;color:var(--accent)}
+.i-card-info{font-size:.75em;color:var(--text2);margin-top:4px}
+
+/* ===== DEFINITION CARDS ===== */
+.definition-card{
+  background:var(--def-bg);border:1px solid var(--def-bdr);
+  border-radius:14px;padding:14px 16px;margin:10px 0;
+  position:relative;overflow:hidden;
+}
+.definition-card::before{content:'📖';position:absolute;top:8px;left:8px;font-size:16px;opacity:.35}
+.def-title{font-weight:800;color:var(--accent);font-size:.98em;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.def-text{color:var(--text2)}
+
+/* ===== STAT CARDS ===== */
+.stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stat-card{
+  background:var(--stat-bg);border:1px solid var(--border);
+  border-radius:14px;padding:16px;text-align:center;transition:all .3s;
+}
+.stat-card:active{transform:translateY(-2px)}
+.stat-number{font-size:1.5em;font-weight:900;color:var(--accent);display:block}
+.stat-label{font-size:.8em;color:var(--text2);margin-top:3px}
+
+/* ===== INFO BOX ===== */
+.info-box{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:12px;padding:12px 16px;margin:10px 0;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.info-icon{font-size:20px;min-width:26px;text-align:center;margin-top:2px}
+.info-content{flex:1}
+.info-box.warning{border-color:var(--yellow)}
+.info-box.success{border-color:var(--green)}
+
+/* ===== EXPLAIN BOX ===== */
+.explain-box{
+  background:linear-gradient(135deg,rgba(59,130,246,.07),rgba(59,130,246,.02));
+  border:1px solid rgba(59,130,246,.22);border-radius:12px;
+  padding:12px 16px;margin:10px 0;
+}
+.explain-title{color:var(--blue);font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:.95em}
+.important-point{
+  background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(245,158,11,.02));
+  border:1px solid rgba(245,158,11,.28);border-radius:12px;padding:12px 16px;margin:10px 0;
+}
+.point-title{color:var(--yellow);font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:5px}
+
+/* ===== TABLE ===== */
+.table-container{overflow-x:auto;margin:12px 0;border-radius:12px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:350px}
+th{background:var(--tbl-head);padding:10px 12px;font-weight:700;color:var(--accent);text-align:center;border-bottom:2px solid var(--border);font-size:.88em}
+td{padding:9px 12px;text-align:center;border-bottom:1px solid var(--border);color:var(--text2);font-size:.85em}
+tr:nth-child(even) td{background:var(--tbl-alt)}
+tr:nth-child(odd) td{background:var(--tbl-row)}
+
+/* ===== LISTS ===== */
+.styled-list{list-style:none;padding:0}
+.styled-list li{padding:7px 26px 7px 6px;position:relative;color:var(--text2);font-size:.92em}
+.styled-list li::before{content:'◆';position:absolute;right:6px;color:var(--accent);font-size:8px;top:13px}
+.numbered-list{counter-reset:item;list-style:none;padding:0}
+.numbered-list li{counter-increment:item;padding:7px 36px 7px 6px;position:relative;color:var(--text2);font-size:.92em}
+.numbered-list li::before{
+  content:counter(item);position:absolute;right:4px;top:9px;
+  width:22px;height:22px;background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:10px;font-weight:700;
+}
+
+/* ===== COUNTRY CARDS ===== */
+.country-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.country-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:12px;padding:13px;text-align:center;transition:all .3s;
+}
+.country-card:active{transform:translateY(-2px);border-color:var(--glow)}
+.country-flag{font-size:1.6em;margin-bottom:4px}
+.country-name{font-weight:800;color:var(--accent);font-size:.9em}
+.country-info{font-size:.75em;color:var(--text2);margin-top:3px}
+
+/* ===== QUIZ ===== */
+.quiz-container{
+  background:rgba(0,0,0,.04);border:1px solid var(--border);
+  border-radius:15px;padding:18px;margin:16px 0;
+}
+.quiz-title{
+  font-size:1.05em;font-weight:800;color:var(--accent);
+  text-align:center;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.question{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:12px;padding:14px;margin-bottom:11px;transition:all .3s;
+}
+.question.answered{pointer-events:none}
+.question.correct{border-color:var(--green);background:linear-gradient(135deg,rgba(16,185,129,.07),transparent)}
+.question.wrong{border-color:var(--red);background:linear-gradient(135deg,rgba(239,68,68,.07),transparent)}
+.question-text{font-weight:700;margin-bottom:9px;font-size:.92em;color:var(--text1)}
+.options{display:flex;flex-direction:column;gap:6px}
+.option{
+  background:var(--opt-bg);border:1px solid var(--border);
+  border-radius:8px;padding:8px 12px;cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;gap:8px;color:var(--text2);font-size:.9em;
+}
+.option:active{background:var(--opt-hover);border-color:var(--glow)}
+.option.selected-correct{background:rgba(16,185,129,.14);border-color:var(--green);color:var(--green)}
+.option.selected-wrong{background:rgba(239,68,68,.14);border-color:var(--red);color:var(--red)}
+.option.show-correct{background:rgba(16,185,129,.09);border-color:var(--green)}
+.option-label{
+  min-width:24px;height:24px;border-radius:50%;
+  background:rgba(255,255,255,.08);display:flex;
+  align-items:center;justify-content:center;font-weight:700;font-size:11px;
+}
+.feedback{margin-top:8px;padding:8px 11px;border-radius:8px;font-weight:700;font-size:.85em;display:none}
+.feedback.show{display:block}
+.feedback.correct-feedback{background:rgba(16,185,129,.09);color:var(--green);border:1px solid rgba(16,185,129,.25)}
+.feedback.wrong-feedback{background:rgba(239,68,68,.09);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+.tf-options{display:flex;gap:8px}
+.tf-btn{
+  flex:1;padding:9px;border-radius:8px;border:1px solid var(--border);
+  background:var(--opt-bg);cursor:pointer;text-align:center;
+  font-weight:700;font-family:'Cairo',Arial,sans-serif;font-size:14px;color:var(--text2);transition:all .3s;
+}
+.tf-btn.selected-correct{background:rgba(16,185,129,.14);border-color:var(--green);color:var(--green)}
+.tf-btn.selected-wrong{background:rgba(239,68,68,.14);border-color:var(--red);color:var(--red)}
+
+/* ===== FINAL EXAM ===== */
+.final-exam{
+  background:linear-gradient(135deg,rgba(124,58,237,.07),rgba(0,212,255,.04));
+  border:2px solid rgba(124,58,237,.28);border-radius:17px;padding:22px;margin:24px 0;
+}
+.final-exam .quiz-title{font-size:1.2em;color:#c084fc}
+body.light-mode .final-exam .quiz-title{color:#7c3aed}
+
+/* ===== RESULTS ===== */
+.results-container{
+  display:none;text-align:center;padding:24px;
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:17px;margin:16px 0;
+}
+.results-circle{
+  width:130px;height:130px;border-radius:50%;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7em;font-weight:900;position:relative;
+}
+.results-circle svg{position:absolute;width:100%;height:100%;transform:rotate(-90deg)}
+.results-circle circle{fill:none;stroke-width:8}
+.bg-circle{stroke:var(--border)}
+.progress-circle{stroke:var(--accent);stroke-dasharray:440;stroke-dashoffset:440;stroke-linecap:round;transition:stroke-dashoffset 1.5s ease}
+.results-message{font-size:1.15em;font-weight:800;margin:8px 0}
+.results-detail{color:var(--text2);margin-bottom:16px;font-size:.92em}
+.student-result{
+  background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);
+  border-radius:10px;padding:10px 16px;margin-bottom:14px;
+  color:var(--accent);font-weight:700;font-size:.95em;
+}
+.reset-btn{
+  background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;
+  border:none;padding:11px 30px;border-radius:50px;
+  font-family:'Cairo',Arial,sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;
+}
+.section-separator{
+  height:2px;background:linear-gradient(90deg,transparent,var(--glow),transparent);
+  margin:24px 0;border:none;
+}
+.highlight{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body class="dark-mode">
+
+<!-- Desktop Block -->
+<div id="desktopBlock">
+  <div class="db-icon">📱</div>
+  <h2>هذه الصفحة للموبايل فقط</h2>
+  <p>This page is designed for mobile devices only.<br>يرجى فتح الصفحة على هاتفك المحمول.</p>
+</div>
+
+<!-- Main App Wrapper (mobile only) -->
+<div id="appWrapper">
+
+<!-- Watermark -->
+<div id="watermark"></div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- Login Screen -->
+<div id="loginScreen" class="active">
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="login-logo">🔐</div>
+      <div class="login-title">كود الدخول</div>
+      <div class="login-sub">أدخل كود الدخول الخاص بك للمتابعة</div>
+      <label class="login-label">كود الدخول:</label>
+      <input type="text" class="login-input" id="codeInput" placeholder="MrGaber-XXXX" autocomplete="off" autocorrect="off" autocapitalize="off">
+      <button class="login-btn" onclick="checkCode()">🚀 دخول</button>
+      <div class="login-err" id="loginErr">❌ كود خاطئ! تحقق من الكود وأعد المحاولة</div>
+    </div>
+  </div>
+</div>
+
+<!-- Welcome Screen -->
+<div id="welcomeScreen">
+  <div class="welcome-wrapper">
+    <div class="welcome-card">
+      <div class="welcome-icon">👋</div>
+      <div class="welcome-title">مرحباً بك!</div>
+      <div class="welcome-sub">أدخل اسمك للمتابعة إلى الدرس</div>
+      <input type="text" class="name-input" id="nameInput" placeholder="اسم الطالب..." autocomplete="off">
+      <button class="welcome-btn" onclick="saveName()">✅ ابدأ الدرس</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="mainApp">
+  <!-- Progress Bar -->
+  <div id="progressBar"></div>
+
+  <!-- Top Bar -->
+  <div id="topBar">
+    <div id="scoreCounter">⭐ النقاط: <span id="scoreValue">0</span></div>
+    <div class="top-bar-center" id="topBarName">مستر جابر</div>
+    <button id="themeToggle" onclick="toggleTheme()">🌙</button>
+  </div>
+
+  <!-- Notification -->
+  <div id="notification"></div>
+
+  <!-- Scroll Top -->
+  <button id="scrollTop" onclick="mainApp.scrollTo({top:0,behavior:'smooth'})">⬆</button>
+
+  <!-- Side Menu Overlay -->
+  <div id="sideMenuOverlay" onclick="closeSideMenu()"></div>
+  <div id="sideMenu">
+    <div class="side-close" onclick="closeSideMenu()">✕</div>
+    <div class="side-header">
+      <div class="side-title">قائمة الدرس</div>
+      <div class="side-sub">التعدين والطاقة والصناعة</div>
+    </div>
+    <div class="side-item" onclick="scrollToSection('secIntro');closeSideMenu()"><span class="side-item-icon">📌</span> تمهيد</div>
+    <div class="side-item" onclick="scrollToSection('secMining');closeSideMenu()"><span class="side-item-icon">⛏️</span> التعدين</div>
+    <div class="side-item" onclick="scrollToSection('secMinerals');closeSideMenu()"><span class="side-item-icon">💎</span> أشهر المعادن</div>
+    <div class="side-item" onclick="scrollToSection('secEnergy');closeSideMenu()"><span class="side-item-icon">⚡</span> مصادر الطاقة</div>
+    <div class="side-item" onclick="scrollToSection('secIndustry');closeSideMenu()"><span class="side-item-icon">🏭</span> الصناعة</div>
+    <div class="side-item" onclick="scrollToSection('secProblems');closeSideMenu()"><span class="side-item-icon">🚧</span> المشكلات</div>
+    <div class="side-item" onclick="scrollToSection('secEfforts');closeSideMenu()"><span class="side-item-icon">🌟</span> جهود إفريقيا ومصر</div>
+    <div class="side-item" onclick="scrollToSection('secCountries');closeSideMenu()"><span class="side-item-icon">🗺️</span> ملخص الدول</div>
+    <div class="side-item" onclick="scrollToSection('secFinal');closeSideMenu()"><span class="side-item-icon">🏆</span> الاختبار النهائي</div>
+  </div>
+
+  <!-- Main Content -->
+  <div id="mainContent">
+
+    <!-- Hero -->
+    <div class="hero section visible">
+      <span class="hero-badge">الدرس الثاني - الصف الأول الإعدادي 📚</span>
+      <h1>التعدين والطاقة والصناعة في قارة إفريقيا ⛏️</h1>
+      <p>الدراسات الاجتماعية | 2025 - 2026</p>
+      <div class="student-badge" id="heroStudentName">👤 الطالب: ---</div>
+    </div>
+
+    <!-- Hero Image -->
+    <div class="section visible">
+      <div class="img-placeholder img-placeholder-hero">
+        <img src="https://www.mining.com/wp-content/uploads/2021/06/kloof-gold-mine.jpeg" alt="إفريقيا">
+      </div>
+    </div>
+
+    <!-- تمهيد -->
+    <div class="section" id="secIntro">
+      <div class="section-header"><span class="section-icon">📌</span><h2>تمهيد</h2></div>
+      <div class="card">
+        <p>أنعم الله - عز وجل - على قارة إفريقيا بـ<strong>ثروات معدنية هائلة</strong> يجب استثمارها لتحقيق <strong>التنمية المستدامة</strong> بالقارة.</p>
+        <p>أعلنت الأمم المتحدة أن الفترة من عام <strong>2016م</strong> وحتى عام <strong>2025م</strong> هو <strong>عقد التنمية الصناعية الثالث في إفريقيا</strong>.</p>
+        <p>تمتلك القارة العديد من المعادن ومصادر الطاقة التي تؤهلها لتحقيق رؤية <strong>أجندة إفريقيا 2063م</strong>.</p>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card"><span class="stat-number">30%</span><span class="stat-label">نسبة الاحتياطي العالمي للمعادن في إفريقيا</span></div>
+        <div class="stat-card"><span class="stat-number">2016-2025</span><span class="stat-label">عقد التنمية الصناعية الثالث</span></div>
+      </div>
+      <div class="info-box warning">
+        <span class="info-icon">💡</span>
+        <div class="info-content"><p>يُعد <strong>التعدين</strong> أحد مصادر الدخل المهمة في العديد من الدول الإفريقية، حيث تُستخرج كميات كبيرة من المعادن ويتم <strong>تصدير معظمها</strong> إلى الخارج.</p></div>
+      </div>
+
+      <!-- Wide Image -->
+      <div class="img-placeholder img-placeholder-wide">
+        <img src="https://www.metaltechnews.com/IMG/VvYlhaAUUlonalkmnKaJ29bXe0Hm0/XPATH/home/cms_data/dfault/photos/stories/id/2/0/2220/s_topXEXT1473x33192is.jpg" alt="معادن إفريقيا">
+      </div>
+    </div>
+
+    <hr class="section-separator">
+
+    <!-- التعدين -->
+    <div class="section" id="secMining">
+      <div class="section-header"><span class="section-icon">⛏️</span><h2>أولاً: التعدين في إفريقيا</h2></div>
+
+      <div class="sub-header"><span>①</span><h3>مقومات النشاط التعديني</h3></div>
+      <div class="card"><p>تنقسم مقومات النشاط التعديني إلى نوعين رئيسيين:</p></div>
+
+      <!-- Interactive Cards -->
+      <div class="interactive-cards">
+        <div class="i-card" onclick="showNotification('المقومات الطبيعية: الموقع والصخور والقشرة الأرضية والاحتياطي المعدني')">
+          <div class="i-card-icon">🌍</div>
+          <div class="i-card-title">مقومات طبيعية</div>
+          <div class="i-card-info">اضغط للتفاصيل</div>
+        </div>
+        <div class="i-card" onclick="showNotification('المقومات البشرية: الأيدي العاملة ووسائل النقل ورأس المال والتقدم العلمي')">
+          <div class="i-card-icon">👷</div>
+          <div class="i-card-title">مقومات بشرية</div>
+          <div class="i-card-info">اضغط للتفاصيل</div>
+        </div>
+      </div>
+
+      <div class="sub-header"><span>🌍</span><h3>أ- المقومات الطبيعية</h3></div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>المقوم</th><th>التوضيح</th><th>مثال</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الموقع الجغرافي</strong></td><td>كلما كانت مناطق تركز المعادن قريبة من التركز السكاني والصناعي، ساعد على استخراجها بتكلفة أقل</td><td>بُعد خام الحديد بجبال البحر الأحمر عن وسائل النقل أدى إلى تأخر استغلاله</td></tr>
+            <tr><td><strong>نوع الصخور</strong></td><td>يؤثر نوع الصخور في أنواع المعادن الموجودة</td><td>النارية والمتحولة: الذهب والنحاس والماس - الرسوبية: الفوسفات والجبس</td></tr>
+            <tr><td><strong>حركة القشرة الأرضية</strong></td><td>تساعد في تركز المعادن ببعض المناطق في شكل عروق</td><td>عروق الذهب</td></tr>
+            <tr><td><strong>الاحتياطي المعدني</strong></td><td>يحدد الجدوى الاقتصادية لاستغلال المناجم</td><td>بعض المناطق تحتوي على معادن بكميات ضئيلة مما يجعل استغلالها غير مجدٍ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-header"><span>👷</span><h3>ب- المقومات البشرية</h3></div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>المقوم</th><th>التوضيح</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الأيدي العاملة</strong></td><td>كلما كانت مدربة بشكل جيد زادت القدرة على تحقيق إنتاجية أعلى</td></tr>
+            <tr><td><strong>وسائل النقل</strong></td><td>تسهيل نقل المعادن من مناطق استخراجها إلى المصانع أو موانئ التصدير + نقل العمال</td></tr>
+            <tr><td><strong>رأس المال</strong></td><td>يتطلب التعدين رأس مال ضخم لشراء المعدات ومد شبكات الطرق وتأسيس البنية التحتية</td></tr>
+            <tr><td><strong>التقدم العلمي</strong></td><td>تحديد أماكن وجود المعادن + تقدير الاحتياطي + استخراج المعادن بأجهزة تكنولوجية حديثة</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="explain-box">
+        <div class="explain-title">❓ بم تفسر: يتطلب النشاط التعديني رأس مال ضخم؟</div>
+        <p style="color:var(--text2)">لشراء <strong>المعدات</strong>، ومد <strong>شبكات الطرق</strong>، وتأسيس <strong>البنية التحتية</strong>.</p>
+      </div>
+
+      <!-- Card Image -->
+      <div class="img-placeholder img-placeholder-card">
+        <img src="https://www.ispionline.it/wp-content/uploads/2025/06/2016-05-11T120000Z_1581196232_S1BETDKSYEAA_RTRMADP_3_NIGERIA-MINING-2048x1346.jpg" alt="التعدين">
+      </div>
+
+      <!-- أسئلة مقومات التعدين -->
+      <div class="quiz-container">
+        <div class="quiz-title">🎯 اختبر نفسك: مقومات التعدين</div>
+        <div class="question" id="q1">
+          <div class="question-text">1️⃣ بُعد خام الحديد بجبال البحر الأحمر عن وسائل النقل أدى إلى...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q1','wrong')"><span class="option-label">أ</span> زيادة إنتاجه</div>
+            <div class="option" onclick="checkAnswer(this,'q1','wrong')"><span class="option-label">ب</span> سرعة استخراجه</div>
+            <div class="option" onclick="checkAnswer(this,'q1','wrong')"><span class="option-label">ج</span> انخفاض تكلفته</div>
+            <div class="option" onclick="checkAnswer(this,'q1','correct')"><span class="option-label">د</span> تأخر استغلاله</div>
+          </div>
+          <div class="feedback" id="q1-feedback"></div>
+        </div>
+        <div class="question" id="q2">
+          <div class="question-text">2️⃣ يؤثر نوع الصخور في النشاط التعديني من حيث تحديد...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q2','wrong')"><span class="option-label">أ</span> وفرة المعادن</div>
+            <div class="option" onclick="checkAnswer(this,'q2','wrong')"><span class="option-label">ب</span> حجم المعادن</div>
+            <div class="option" onclick="checkAnswer(this,'q2','correct')"><span class="option-label">ج</span> نوع المعادن</div>
+            <div class="option" onclick="checkAnswer(this,'q2','wrong')"><span class="option-label">د</span> كمية الاحتياطي</div>
+          </div>
+          <div class="feedback" id="q2-feedback"></div>
+        </div>
+        <div class="question" id="q3">
+          <div class="question-text">3️⃣ تحتوي الصخور النارية والمتحولة على معادن مثل...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q3','wrong')"><span class="option-label">أ</span> الفوسفات والجبس</div>
+            <div class="option" onclick="checkAnswer(this,'q3','correct')"><span class="option-label">ب</span> الذهب والنحاس والماس</div>
+            <div class="option" onclick="checkAnswer(this,'q3','wrong')"><span class="option-label">ج</span> النحاس والحديد</div>
+            <div class="option" onclick="checkAnswer(this,'q3','wrong')"><span class="option-label">د</span> الكروم والنيكل</div>
+          </div>
+          <div class="feedback" id="q3-feedback"></div>
+        </div>
+        <div class="question" id="q4">
+          <div class="question-text">4️⃣ تمتلك قارة إفريقيا نحو 30% من الاحتياطي العالمي للمعادن.</div>
+          <div class="tf-options">
+            <button class="tf-btn" onclick="checkTF(this,'q4','correct')">✅ صح</button>
+            <button class="tf-btn" onclick="checkTF(this,'q4','wrong')">❌ خطأ</button>
+          </div>
+          <div class="feedback" id="q4-feedback"></div>
+        </div>
+        <div class="question" id="q5">
+          <div class="question-text">5️⃣ يُسهم توافر الأيدي العاملة المدربة في النشاط التعديني من خلال...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q5','wrong')"><span class="option-label">أ</span> رفع التكلفة</div>
+            <div class="option" onclick="checkAnswer(this,'q5','wrong')"><span class="option-label">ب</span> تقليل الاستخراج</div>
+            <div class="option" onclick="checkAnswer(this,'q5','correct')"><span class="option-label">ج</span> زيادة الإنتاجية</div>
+            <div class="option" onclick="checkAnswer(this,'q5','wrong')"><span class="option-label">د</span> إهدار الموارد</div>
+          </div>
+          <div class="feedback" id="q5-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-separator">
+
+    <!-- أشهر المعادن -->
+    <div class="section" id="secMinerals">
+      <div class="section-header"><span class="section-icon">💎</span><h2>أشهر المعادن في إفريقيا</h2></div>
+      <div class="card"><p>تنقسم المعادن في إفريقيا إلى <strong>خمس مجموعات</strong> رئيسية:</p></div>
+
+      <!-- Thumbnail Images -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">
+        <div class="img-placeholder img-placeholder-thumb">
+          <img src="https://www.ftmmachinery.com/uploads/image/20210524140207_60424.jpg" alt="معادن">
+        </div>
+        <div class="img-placeholder img-placeholder-thumb">
+          <img src="https://cdn.punchng.com/wp-content/uploads/2018/09/06073332/Solid-Minerals.jpg" alt="ذهب">
+        </div>
+      </div>
+
+      <div class="sub-header"><span>①</span><h3>المعادن الأساسية</h3></div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>المعدن</th><th>الأهمية</th><th>الإنتاج</th><th>أهم الدول</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الحديد</strong></td><td>صناعة الصلب ووسائل النقل</td><td>نحو 4% من الإنتاج العالمي</td><td>جنوب إفريقيا (الأولى إفريقياً)</td></tr>
+            <tr><td><strong>النحاس</strong></td><td>الصناعات الكهربائية والإلكترونية وصناعة الأسلاك</td><td>نحو 15.7% من الإنتاج العالمي</td><td>جمهورية جنوب إفريقيا</td></tr>
+            <tr><td><strong>الكروم</strong></td><td>صناعة الحديد والصلب وصناعة الطوب الحراري</td><td>أكثر من نصف الإنتاج العالمي</td><td>جنوب إفريقيا (الأولى عالمياً)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-header"><span>②</span><h3>المعادن الخفيفة</h3></div>
+      <div class="definition-card">
+        <div class="def-title">📖 البوكسيت</div>
+        <div class="def-text">أحد المعادن الخفيفة سهلة التشكيل، وهو <strong>الخام الأساسي لإنتاج الألومنيوم</strong> الذي يدخل في صناعات مثل <strong>صناعة الطائرات والسيارات</strong>.</div>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card"><span class="stat-number">أكثر من ¼</span><span class="stat-label">إنتاج إفريقيا من البوكسيت عالمياً</span></div>
+        <div class="stat-card"><span class="stat-number">🇬🇳 غينيا</span><span class="stat-label">أولى دول إفريقيا في إنتاج البوكسيت</span></div>
+      </div>
+
+      <div class="sub-header"><span>③</span><h3>المعادن النفيسة</h3></div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>المعدن</th><th>الأهمية</th><th>الإنتاج</th><th>أهم الدول</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الذهب</strong></td><td>صناعة الحلي وبعض الأدوية والصناعات الإلكترونية</td><td>نحو ربع الإنتاج العالمي</td><td>غانا (الأولى إفريقياً)</td></tr>
+            <tr><td><strong>الماس</strong></td><td>صناعة المجوهرات وبعض الصناعات الثقيلة</td><td>أكثر من نصف الإنتاج - المرتبة الأولى عالمياً</td><td>بتسوانا (الأولى إفريقياً)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-header"><span>④</span><h3>المعادن الاستراتيجية والنووية</h3></div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>المعدن</th><th>الأهمية</th><th>الإنتاج</th><th>أهم الدول</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الكوبالت</strong></td><td>صناعة بطاريات الهواتف الذكية والسيارات الكهربائية والأجهزة الإلكترونية</td><td>حوالي ثلاثة أرباع الإنتاج العالمي</td><td>الكونغو الديموقراطية (الأولى عالمياً)</td></tr>
+            <tr><td><strong>اليورانيوم</strong></td><td>من المعادن النووية يُستخدم في إنتاج الطاقة النووية</td><td>حوالي 17% من الإنتاج العالمي</td><td>ناميبيا (الأولى إفريقياً)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-header"><span>⑤</span><h3>المعادن الكيماوية</h3></div>
+      <div class="definition-card">
+        <div class="def-title">📖 الفوسفات</div>
+        <div class="def-text">يُستخدم في صناعات <strong>الأسمدة والمنظفات</strong>.</div>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card"><span class="stat-number">خُمس</span><span class="stat-label">إنتاج إفريقيا من الفوسفات عالمياً</span></div>
+        <div class="stat-card"><span class="stat-number">🇲🇦 المغرب</span><span class="stat-label">الأولى إفريقياً والثانية عالمياً</span></div>
+      </div>
+
+      <!-- أسئلة المعادن -->
+      <div class="quiz-container">
+        <div class="quiz-title">🎯 اختبر نفسك: المعادن في إفريقيا</div>
+        <div class="question" id="q6">
+          <div class="question-text">1️⃣ تحتل قارة إفريقيا المرتبة الأولى عالمياً في إنتاج...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q6','wrong')"><span class="option-label">أ</span> النحاس والفوسفات</div>
+            <div class="option" onclick="checkAnswer(this,'q6','correct')"><span class="option-label">ب</span> الكروم والكوبالت</div>
+            <div class="option" onclick="checkAnswer(this,'q6','wrong')"><span class="option-label">ج</span> اليورانيوم والحديد</div>
+            <div class="option" onclick="checkAnswer(this,'q6','wrong')"><span class="option-label">د</span> النحاس والحديد</div>
+          </div>
+          <div class="feedback" id="q6-feedback"></div>
+        </div>
+        <div class="question" id="q7">
+          <div class="question-text">2️⃣ ترجع أهمية البوكسيت الاقتصادية إلى كونه الخام الأساسي لـ...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q7','wrong')"><span class="option-label">أ</span> الحديد</div>
+            <div class="option" onclick="checkAnswer(this,'q7','wrong')"><span class="option-label">ب</span> النحاس</div>
+            <div class="option" onclick="checkAnswer(this,'q7','correct')"><span class="option-label">ج</span> الألومنيوم</div>
+            <div class="option" onclick="checkAnswer(this,'q7','wrong')"><span class="option-label">د</span> الصلب</div>
+          </div>
+          <div class="feedback" id="q7-feedback"></div>
+        </div>
+        <div class="question" id="q8">
+          <div class="question-text">3️⃣ أي الدول الإفريقية تتصدر إنتاج الماس داخل القارة؟</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q8','wrong')"><span class="option-label">أ</span> غينيا</div>
+            <div class="option" onclick="checkAnswer(this,'q8','wrong')"><span class="option-label">ب</span> جنوب إفريقيا</div>
+            <div class="option" onclick="checkAnswer(this,'q8','correct')"><span class="option-label">ج</span> بتسوانا</div>
+            <div class="option" onclick="checkAnswer(this,'q8','wrong')"><span class="option-label">د</span> زامبيا</div>
+          </div>
+          <div class="feedback" id="q8-feedback"></div>
+        </div>
+        <div class="question" id="q9">
+          <div class="question-text">4️⃣ يُعد البوكسيت من المعادن الإفريقية الخفيفة.</div>
+          <div class="tf-options">
+            <button class="tf-btn" onclick="checkTF(this,'q9','correct')">✅ صح</button>
+            <button class="tf-btn" onclick="checkTF(this,'q9','wrong')">❌ خطأ</button>
+          </div>
+          <div class="feedback" id="q9-feedback"></div>
+        </div>
+        <div class="question" id="q10">
+          <div class="question-text">5️⃣ تظهر أهمية معدن الكوبالت من خلال استخدامه في...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q10','wrong')"><span class="option-label">أ</span> صناعة المجوهرات</div>
+            <div class="option" onclick="checkAnswer(this,'q10','correct')"><span class="option-label">ب</span> صناعة السيارات الكهربائية</div>
+            <div class="option" onclick="checkAnswer(this,'q10','wrong')"><span class="option-label">ج</span> صناعة الأسمدة</div>
+            <div class="option" onclick="checkAnswer(this,'q10','wrong')"><span class="option-label">د</span> الصناعات الورقية</div>
+          </div>
+          <div class="feedback" id="q10-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-separator">
+
+    <!-- الطاقة -->
+    <div class="section" id="secEnergy">
+      <div class="section-header"><span class="section-icon">⚡</span><h2>ثانياً: مصادر الطاقة في إفريقيا</h2></div>
+      <div class="card">
+        <p>تعاني قارة إفريقيا من <strong>نقص في مصادر الطاقة الأحفورية</strong> وعدم وجود توازن في توزيع هذه المصادر داخل القارة، لكنها تتمتع بإمكانات كبيرة في <strong>الطاقة المتجددة</strong>.</p>
+        <p>تنقسم مصادر الطاقة في إفريقيا إلى:</p>
+      </div>
+
+      <div class="sub-header"><span>①</span><h3>مصادر الطاقة الأحفورية</h3></div>
+      <div class="definition-card">
+        <div class="def-title">📖 الطاقة الأحفورية</div>
+        <div class="def-text">الطاقة الناتجة عن حرق مواد ذات أصل حيواني أو نباتي تُستخرج من باطن الأرض، وينتج عن حرقها كميات كبيرة من <strong>ثاني أكسيد الكربون</strong> لذا تسبب <strong>تلوث البيئة</strong>.</div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>مصدر الطاقة</th><th>الأهمية</th><th>أهم الدول المنتجة</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الفحم</strong></td><td>من أقدم مصادر الطاقة، ينتج عن حرقه تلوث كبير للبيئة، يُعد مصدراً رئيسياً للطاقة في العديد من الدول</td><td><strong>جنوب إفريقيا</strong></td></tr>
+            <tr><td><strong>البترول</strong></td><td>من أهم مصادر الطاقة ويؤثر على التنمية الاقتصادية والاجتماعية</td><td><strong>الجزائر - نيجيريا - أنجولا - ليبيا - مصر</strong></td></tr>
+            <tr><td><strong>الغاز الطبيعي</strong></td><td>من مصادر الطاقة المهمة والنظيفة ورخيصة الثمن</td><td><strong>الجزائر - نيجيريا - مصر</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-header"><span>②</span><h3>مصادر الطاقة المتجددة</h3></div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>مصدر الطاقة</th><th>الأهمية</th><th>أهم الدول</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الطاقة الشمسية</strong></td><td>تُعد إفريقيا أفضل القارات استفادة منها بسبب <strong>موقعها الفلكي</strong> الذي أدى إلى تلقيها معدلات إشعاع شمسي مرتفعة سنوياً</td><td>مصر - جنوب إفريقيا - المغرب</td></tr>
+            <tr><td><strong>الطاقة الكهرومائية</strong></td><td>تُعد <strong>أول مصادر الطاقة المتجددة</strong> التي تم استثمارها في إفريقيا بسبب <strong>وفرة الأنهار والمساقط المائية</strong>. أهم الأنهار: النيل - الكونغو - الزمبيزي - أورانج - النيجر</td><td>إثيوبيا - جنوب إفريقيا - مصر</td></tr>
+            <tr><td><strong>طاقة الرياح</strong></td><td>تُعد مناطق شمال وشرق وجنوب إفريقيا الأكثر ملاءمة بسبب <strong>انتظام هبوب الرياح بسرعة مناسبة</strong></td><td>مصر - المغرب - جنوب إفريقيا</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="explain-box">
+        <div class="explain-title">❓ بم تفسر: تُعد إفريقيا أفضل القارات استفادة من الطاقة الشمسية؟</div>
+        <p style="color:var(--text2)">بسبب <strong>موقعها الفلكي</strong> الذي أدى إلى تلقيها معدلات إشعاع شمسي مرتفعة سنوياً.</p>
+      </div>
+      <div class="explain-box">
+        <div class="explain-title">❓ بم تفسر: تُعد الطاقة الكهرومائية أول مصادر الطاقة المتجددة المُستثمرة في إفريقيا؟</div>
+        <p style="color:var(--text2)">بسبب <strong>وفرة الأنهار والمساقط المائية</strong> في القارة.</p>
+      </div>
+
+      <!-- Wide Image -->
+      <div class="img-placeholder img-placeholder-wide">
+        <img src="https://www.itssverona.it/wp-content/uploads/2021/11/solar-energy-africa-women.jpeg" alt="طاقة متجددة">
+      </div>
+
+      <!-- أسئلة الطاقة -->
+      <div class="quiz-container">
+        <div class="quiz-title">🎯 اختبر نفسك: مصادر الطاقة ⚡</div>
+        <div class="question" id="q11">
+          <div class="question-text">1️⃣ تتمتع قارة إفريقيا بإمكانات إنتاجية كبيرة في...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q11','wrong')"><span class="option-label">أ</span> الفحم</div>
+            <div class="option" onclick="checkAnswer(this,'q11','wrong')"><span class="option-label">ب</span> البترول</div>
+            <div class="option" onclick="checkAnswer(this,'q11','wrong')"><span class="option-label">ج</span> الغاز الطبيعي</div>
+            <div class="option" onclick="checkAnswer(this,'q11','correct')"><span class="option-label">د</span> الطاقة الشمسية</div>
+          </div>
+          <div class="feedback" id="q11-feedback"></div>
+        </div>
+        <div class="question" id="q12">
+          <div class="question-text">2️⃣ أول مصادر الطاقة المتجددة التي استثمرتها إفريقيا هي...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q12','wrong')"><span class="option-label">أ</span> الطاقة الشمسية</div>
+            <div class="option" onclick="checkAnswer(this,'q12','wrong')"><span class="option-label">ب</span> طاقة الرياح</div>
+            <div class="option" onclick="checkAnswer(this,'q12','correct')"><span class="option-label">ج</span> الطاقة الكهرومائية</div>
+            <div class="option" onclick="checkAnswer(this,'q12','wrong')"><span class="option-label">د</span> الطاقة النووية</div>
+          </div>
+          <div class="feedback" id="q12-feedback"></div>
+        </div>
+        <div class="question" id="q13">
+          <div class="question-text">3️⃣ أقل مصادر الطاقة الأحفورية تلويثاً للبيئة هو...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q13','wrong')"><span class="option-label">أ</span> الفحم</div>
+            <div class="option" onclick="checkAnswer(this,'q13','wrong')"><span class="option-label">ب</span> البترول</div>
+            <div class="option" onclick="checkAnswer(this,'q13','correct')"><span class="option-label">ج</span> الغاز الطبيعي</div>
+            <div class="option" onclick="checkAnswer(this,'q13','wrong')"><span class="option-label">د</span> الطاقة الشمسية</div>
+          </div>
+          <div class="feedback" id="q13-feedback"></div>
+        </div>
+        <div class="question" id="q14">
+          <div class="question-text">4️⃣ يأتي معظم إنتاج الفحم في إفريقيا من دولة جنوب إفريقيا.</div>
+          <div class="tf-options">
+            <button class="tf-btn" onclick="checkTF(this,'q14','correct')">✅ صح</button>
+            <button class="tf-btn" onclick="checkTF(this,'q14','wrong')">❌ خطأ</button>
+          </div>
+          <div class="feedback" id="q14-feedback"></div>
+        </div>
+        <div class="question" id="q15">
+          <div class="question-text">5️⃣ تُعتبر قارة إفريقيا أفضل القارات استفادة من الطاقة الشمسية بسبب...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q15','wrong')"><span class="option-label">أ</span> موقعها الجغرافي</div>
+            <div class="option" onclick="checkAnswer(this,'q15','wrong')"><span class="option-label">ب</span> تربتها الخصبة</div>
+            <div class="option" onclick="checkAnswer(this,'q15','wrong')"><span class="option-label">ج</span> كثافة سكانها</div>
+            <div class="option" onclick="checkAnswer(this,'q15','correct')"><span class="option-label">د</span> موقعها الفلكي</div>
+          </div>
+          <div class="feedback" id="q15-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-separator">
+
+    <!-- الصناعة -->
+    <div class="section" id="secIndustry">
+      <div class="section-header"><span class="section-icon">🏭</span><h2>ثالثاً: الصناعة في إفريقيا</h2></div>
+
+      <div class="sub-header"><span>①</span><h3>مقومات الصناعات في إفريقيا</h3></div>
+      <div class="card">
+        <p>تتنعم قارة إفريقيا بمقومات الصناعة، وتنقسم إلى:</p>
+        <p><strong>مقومات طبيعية:</strong> المواد الخام + مصادر الطاقة المتجددة</p>
+        <p><strong>مقومات بشرية:</strong> الأيدي العاملة + اتساع السوق الإفريقية</p>
+        <p>مما ساعد على قيام <strong>صناعات متنوعة</strong> بالقارة.</p>
+      </div>
+
+      <div class="sub-header"><span>②</span><h3>أنواع الصناعات في إفريقيا</h3></div>
+
+      <!-- Interactive Cards for Industry Types -->
+      <div class="interactive-cards">
+        <div class="i-card" onclick="showNotification('الاستخراجية: الصناعات التعدينية - قطع الأخشاب - الرخام والجرانيت - الزيوت')">
+          <div class="i-card-icon">⛏️</div>
+          <div class="i-card-title">استخراجية</div>
+          <div class="i-card-info">اضغط لمعرفة المزيد</div>
+        </div>
+        <div class="i-card" onclick="showNotification('الخفيفة: الصناعات الغذائية - صناعة المنسوجات - مصر في المقدمة')">
+          <div class="i-card-icon">👕</div>
+          <div class="i-card-title">تحويلية خفيفة</div>
+          <div class="i-card-info">اضغط لمعرفة المزيد</div>
+        </div>
+        <div class="i-card" onclick="showNotification('الثقيلة: كيماوية - مطاط - معدنية - تكرير البترول - جنوب إفريقيا وغانا ومصر والجزائر')">
+          <div class="i-card-icon">🔧</div>
+          <div class="i-card-title">تحويلية ثقيلة</div>
+          <div class="i-card-info">اضغط لمعرفة المزيد</div>
+        </div>
+        <div class="i-card" onclick="showNotification('إفريقيا رغم التقدم تُعد أقل قارات العالم تطوراً صناعياً وتواجه تحديات كبيرة')">
+          <div class="i-card-icon">⚠️</div>
+          <div class="i-card-title">ملاحظة مهمة</div>
+          <div class="i-card-info">اضغط لمعرفة المزيد</div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead><tr><th>النوع</th><th>الأمثلة</th><th>ملاحظات</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الصناعات الاستخراجية</strong></td><td>الصناعات التعدينية - صناعة قطع الأخشاب - صناعة الرخام والجرانيت - الزيوت</td><td>-</td></tr>
+            <tr><td><strong>الصناعات التحويلية الخفيفة</strong></td><td>الصناعات الغذائية - صناعة المنسوجات</td><td>تأتي <strong>مصر</strong> في مقدمة الدول الإفريقية</td></tr>
+            <tr><td><strong>الصناعات التحويلية الثقيلة</strong></td><td>الصناعات الكيماوية - المطاط - الصناعات المعدنية - تكرير البترول</td><td>توجد في عدد قليل من الدول مثل: <strong>جنوب إفريقيا - غانا - مصر - الجزائر</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="important-point">
+        <div class="point-title">⚠️ ملاحظة مهمة</div>
+        <p style="color:var(--text2)">على الرغم من التقدم الملحوظ في مجالات الاقتصاد والتنمية في إفريقيا خلال السنوات الأخيرة، إلا أنها <strong>أقل قارات العالم من حيث التطور الصناعي</strong> حيث تواجه العديد من التحديات والمعوقات.</p>
+      </div>
+
+      <!-- Card Image -->
+      <div class="img-placeholder img-placeholder-card">
+        <img src="https://africa.com/wp-content/uploads/2013/10/Africas-growth.jpg" alt="صناعة إفريقيا">
+      </div>
+
+      <!-- أسئلة الصناعة -->
+      <div class="quiz-container">
+        <div class="quiz-title">🎯 اختبر نفسك: الصناعة 🏭</div>
+        <div class="question" id="q16">
+          <div class="question-text">1️⃣ تشمل الصناعات الاستخراجية في إفريقيا عدة صناعات، يخرج عنها...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q16','wrong')"><span class="option-label">أ</span> الصناعات التعدينية</div>
+            <div class="option" onclick="checkAnswer(this,'q16','correct')"><span class="option-label">ب</span> الصناعات الغذائية</div>
+            <div class="option" onclick="checkAnswer(this,'q16','wrong')"><span class="option-label">ج</span> صناعة الرخام والجرانيت</div>
+            <div class="option" onclick="checkAnswer(this,'q16','wrong')"><span class="option-label">د</span> استخراج المعادن</div>
+          </div>
+          <div class="feedback" id="q16-feedback"></div>
+        </div>
+        <div class="question" id="q17">
+          <div class="question-text">2️⃣ تتركز الصناعات التحويلية الخفيفة في بعض الدول الإفريقية وتشمل...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q17','correct')"><span class="option-label">أ</span> صناعة المنسوجات</div>
+            <div class="option" onclick="checkAnswer(this,'q17','wrong')"><span class="option-label">ب</span> صناعة الجرانيت</div>
+            <div class="option" onclick="checkAnswer(this,'q17','wrong')"><span class="option-label">ج</span> الصناعات الكيماوية</div>
+            <div class="option" onclick="checkAnswer(this,'q17','wrong')"><span class="option-label">د</span> تكرير البترول</div>
+          </div>
+          <div class="feedback" id="q17-feedback"></div>
+        </div>
+        <div class="question" id="q18">
+          <div class="question-text">3️⃣ من المقومات الطبيعية لقيام الصناعة في إفريقيا...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q18','correct')"><span class="option-label">أ</span> المواد الخام</div>
+            <div class="option" onclick="checkAnswer(this,'q18','wrong')"><span class="option-label">ب</span> الأيدي العاملة</div>
+            <div class="option" onclick="checkAnswer(this,'q18','wrong')"><span class="option-label">ج</span> اتساع السوق</div>
+            <div class="option" onclick="checkAnswer(this,'q18','wrong')"><span class="option-label">د</span> رأس المال</div>
+          </div>
+          <div class="feedback" id="q18-feedback"></div>
+        </div>
+        <div class="question" id="q19">
+          <div class="question-text">4️⃣ تأتي مصر في مقدمة الدول الإفريقية في الصناعات التحويلية الخفيفة.</div>
+          <div class="tf-options">
+            <button class="tf-btn" onclick="checkTF(this,'q19','correct')">✅ صح</button>
+            <button class="tf-btn" onclick="checkTF(this,'q19','wrong')">❌ خطأ</button>
+          </div>
+          <div class="feedback" id="q19-feedback"></div>
+        </div>
+        <div class="question" id="q20">
+          <div class="question-text">5️⃣ أي مما يلي يخرج عن كونه أحد الصناعات التحويلية الثقيلة في إفريقيا؟</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q20','wrong')"><span class="option-label">أ</span> الصناعات الكيماوية</div>
+            <div class="option" onclick="checkAnswer(this,'q20','wrong')"><span class="option-label">ب</span> الصناعات المعدنية</div>
+            <div class="option" onclick="checkAnswer(this,'q20','wrong')"><span class="option-label">ج</span> تكرير البترول</div>
+            <div class="option" onclick="checkAnswer(this,'q20','correct')"><span class="option-label">د</span> الصناعات التعدينية</div>
+          </div>
+          <div class="feedback" id="q20-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-separator">
+
+    <!-- مشكلات -->
+    <div class="section" id="secProblems">
+      <div class="section-header"><span class="section-icon">🚧</span><h2>رابعاً: مشكلات التعدين والطاقة والصناعة في إفريقيا</h2></div>
+      <div class="card">
+        <ol class="numbered-list">
+          <li><strong>ضعف البنية التحتية</strong> وضعف شبكات النقل والاتصالات</li>
+          <li><strong>ضعف التعاون الإقليمي</strong> بين الدول الإفريقية</li>
+          <li>تصدير الإنتاج المعدني في شكل <strong>مواد خام بأسعار منخفضة</strong>، ثم استيراد المنتجات الصناعية بأسعار مرتفعة</li>
+          <li>اهتمام القطاع الخاص بـ<strong>الصناعات الاستهلاكية</strong> التي تحقق أرباحاً سريعة مثل: السلع الغذائية</li>
+          <li><strong>الحروب وعدم الاستقرار السياسي</strong> في بعض دول القارة</li>
+          <li><strong>نقص رؤوس الأموال</strong> وافتقار بعض الدول الإفريقية للأيدي العاملة المدربة اللازمة لقطاع التعدين والصناعة، مما أدى إلى <strong>الاعتماد على الشركات الأجنبية</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <hr class="section-separator">
+
+    <!-- جهود إفريقيا ومصر -->
+    <div class="section" id="secEfforts">
+      <div class="section-header"><span class="section-icon">🌟</span><h2>خامساً: جهود إفريقيا ومصر للنهوض بمجالات التعدين والطاقة والصناعة</h2></div>
+      <div class="card">
+        <ol class="numbered-list">
+          <li>التوجه نحو <strong>الصناعات الخضراء والتعدين المستدام</strong> ودعم الطاقة المتجددة</li>
+          <li>إنشاء <strong>التكتلات الاقتصادية ومناطق التجارة الحرة</strong></li>
+          <li>سعي الدول الإفريقية للتحول من <strong>ثقافة الاستهلاك إلى ثقافة الإنتاج</strong>، مما يؤدي إلى زيادة الاستثمارات وتوفير فرص عمل جديدة</li>
+          <li><strong>تطوير البنية التحتية</strong></li>
+          <li><strong>رفع كفاءة العمال</strong> وتدريبهم على التكنولوجيا الحديثة</li>
+          <li>الاهتمام بـ<strong>التعليم الفني</strong></li>
+          <li>إنشاء <strong>مناطق اقتصادية خاصة</strong> ومنحها العديد من المزايا والتسهيلات لتطوير الصناعات والتصدير (مثال: يوجد في مصر عشر مناطق اقتصادية منها المنطقة الاقتصادية في <strong>شمال غرب خليج السويس</strong>)</li>
+        </ol>
+      </div>
+      <div class="definition-card">
+        <div class="def-title">📖 التعدين المستدام</div>
+        <div class="def-text">إدارة الموارد المعدنية بطريقة تحقق <strong>التوازن بين الاحتياجات البيئية والاجتماعية والاقتصادية</strong> للأجيال الحالية والقادمة.</div>
+      </div>
+
+      <!-- أسئلة المشكلات والجهود -->
+      <div class="quiz-container">
+        <div class="quiz-title">🎯 اختبر نفسك: المشكلات والجهود</div>
+        <div class="question" id="q21">
+          <div class="question-text">1️⃣ أدى ضعف البنية التحتية وشبكات النقل والاتصالات في إفريقيا إلى...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q21','correct')"><span class="option-label">أ</span> تراجع كفاءة الصناعة والتعدين</div>
+            <div class="option" onclick="checkAnswer(this,'q21','wrong')"><span class="option-label">ب</span> زيادة إنتاج الطاقة الشمسية</div>
+            <div class="option" onclick="checkAnswer(this,'q21','wrong')"><span class="option-label">ج</span> وفرة موارد المياه</div>
+            <div class="option" onclick="checkAnswer(this,'q21','wrong')"><span class="option-label">د</span> ارتفاع الإنتاج الزراعي</div>
+          </div>
+          <div class="feedback" id="q21-feedback"></div>
+        </div>
+        <div class="question" id="q22">
+          <div class="question-text">2️⃣ يهتم القطاع الخاص في إفريقيا بالصناعات الاستهلاكية بهدف...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q22','wrong')"><span class="option-label">أ</span> زيادة معدلات التعدين</div>
+            <div class="option" onclick="checkAnswer(this,'q22','wrong')"><span class="option-label">ب</span> تنمية الصناعة الثقيلة</div>
+            <div class="option" onclick="checkAnswer(this,'q22','correct')"><span class="option-label">ج</span> تحقيق أرباح سريعة</div>
+            <div class="option" onclick="checkAnswer(this,'q22','wrong')"><span class="option-label">د</span> تطوير الطاقة المتجددة</div>
+          </div>
+          <div class="feedback" id="q22-feedback"></div>
+        </div>
+        <div class="question" id="q23">
+          <div class="question-text">3️⃣ يؤدي إنشاء التكتلات الاقتصادية ومناطق التجارة الحرة إلى...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q23','wrong')"><span class="option-label">أ</span> ضعف الإنتاج الغذائي</div>
+            <div class="option" onclick="checkAnswer(this,'q23','correct')"><span class="option-label">ب</span> تحفيز التجارة والاستثمار الإفريقي</div>
+            <div class="option" onclick="checkAnswer(this,'q23','wrong')"><span class="option-label">ج</span> انخفاض التعليم الفني</div>
+            <div class="option" onclick="checkAnswer(this,'q23','wrong')"><span class="option-label">د</span> انخفاض الطاقة المتجددة</div>
+          </div>
+          <div class="feedback" id="q23-feedback"></div>
+        </div>
+        <div class="question" id="q24">
+          <div class="question-text">4️⃣ تسعى الدول الإفريقية إلى الحد من تصدير المواد الخام واستيراد المنتجات الصناعية.</div>
+          <div class="tf-options">
+            <button class="tf-btn" onclick="checkTF(this,'q24','correct')">✅ صح</button>
+            <button class="tf-btn" onclick="checkTF(this,'q24','wrong')">❌ خطأ</button>
+          </div>
+          <div class="feedback" id="q24-feedback"></div>
+        </div>
+        <div class="question" id="q25">
+          <div class="question-text">5️⃣ يؤدي رفع كفاءة العمال وتدريبهم على التكنولوجيا الحديثة إلى...</div>
+          <div class="options">
+            <div class="option" onclick="checkAnswer(this,'q25','correct')"><span class="option-label">أ</span> تحسين الإنتاجية</div>
+            <div class="option" onclick="checkAnswer(this,'q25','wrong')"><span class="option-label">ب</span> هبوط معدلات الصادرات</div>
+            <div class="option" onclick="checkAnswer(this,'q25','wrong')"><span class="option-label">ج</span> نقص فرص العمل</div>
+            <div class="option" onclick="checkAnswer(this,'q25','wrong')"><span class="option-label">د</span> ضعف الاستثمار</div>
+          </div>
+          <div class="feedback" id="q25-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-separator">
+
+    <!-- ملخص الدول -->
+    <div class="section" id="secCountries">
+      <div class="section-header"><span class="section-icon">🗺️</span><h2>ملخص الدول الرئيسية في الدرس</h2></div>
+      <div class="country-cards">
+        <div class="country-card"><div class="country-flag">🇪🇬</div><div class="country-name">مصر</div><div class="country-info">الأولى إفريقياً في الصناعات التحويلية الخفيفة • 10 مناطق اقتصادية • من أهم الدول في البترول والغاز والطاقة الشمسية</div></div>
+        <div class="country-card"><div class="country-flag">🇿🇦</div><div class="country-name">جنوب إفريقيا</div><div class="country-info">الأولى عالمياً في الكروم • الأولى إفريقياً في الحديد • معظم إنتاج الفحم • صناعات تحويلية ثقيلة</div></div>
+        <div class="country-card"><div class="country-flag">🇬🇳</div><div class="country-name">غينيا</div><div class="country-info">الأولى إفريقياً في البوكسيت</div></div>
+        <div class="country-card"><div class="country-flag">🇬🇭</div><div class="country-name">غانا</div><div class="country-info">الأولى إفريقياً في الذهب</div></div>
+        <div class="country-card"><div class="country-flag">🇧🇼</div><div class="country-name">بتسوانا</div><div class="country-info">الأولى إفريقياً في الماس</div></div>
+        <div class="country-card"><div class="country-flag">🇨🇩</div><div class="country-name">الكونغو الديموقراطية</div><div class="country-info">الأولى عالمياً في الكوبالت</div></div>
+        <div class="country-card"><div class="country-flag">🇳🇦</div><div class="country-name">ناميبيا</div><div class="country-info">الأولى إفريقياً في اليورانيوم</div></div>
+        <div class="country-card"><div class="country-flag">🇲🇦</div><div class="country-name">المغرب</div><div class="country-info">الأولى إفريقياً والثانية عالمياً في الفوسفات</div></div>
+      </div>
+
+      <!-- Wide Image -->
+      <div class="img-placeholder img-placeholder-wide">
+        <img src="https://cdn.britannica.com/38/5038-050-3C2EAF9D/Elevation-Africa.jpg" alt="خريطة إفريقيا">
+      </div>
+    </div>
+
+    <hr class="section-separator">
+
+    <!-- الاختبار النهائي -->
+    <div class="section" id="secFinal">
+      <div class="final-exam">
+        <div class="quiz-title">🏆 الاختبار النهائي الشامل</div>
+
+        <div class="question" id="fq1">
+          <div class="question-text">1️⃣ تمتلك قارة إفريقيا كمية كبيرة من الاحتياطي المعدني العالمي حيث يصل إلى...</div>
+          <div class="options">
+            <div class="option" onclick="checkFinal(this,'fq1','wrong')"><span class="option-label">أ</span> ربع الإنتاج العالمي</div>
+            <div class="option" onclick="checkFinal(this,'fq1','correct')"><span class="option-label">ب</span> أكثر من ربع الإنتاج العالمي</div>
+            <div class="option" onclick="checkFinal(this,'fq1','wrong')"><span class="option-label">ج</span> نصف الإنتاج العالمي</div>
+            <div class="option" onclick="checkFinal(this,'fq1','wrong')"><span class="option-label">د</span> أقل من نصف الإنتاج العالمي</div>
+          </div>
+          <div class="feedback" id="fq1-feedback"></div>
+        </div>
+
+        <div class="question" id="fq2">
+          <div class="question-text">2️⃣ يُعد الحديد مثالاً واضحاً على المعادن...</div>
+          <div class="options">
+            <div class="option" onclick="checkFinal(this,'fq2','wrong')"><span class="option-label">أ</span> الخفيفة</div>
+            <div class="option" onclick="checkFinal(this,'fq2','wrong')"><span class="option-label">ب</span> النفيسة</div>
+            <div class="option" onclick="checkFinal(this,'fq2','correct')"><span class="option-label">ج</span> الأساسية</div>
+            <div class="option" onclick="checkFinal(this,'fq2','wrong')"><span class="option-label">د</span> الكيماوية</div>
+          </div>
+          <div class="feedback" id="fq2-feedback"></div>
+        </div>
+
+        <div class="question" id="fq3">
+          <div class="question-text">3️⃣ أكثر مصادر الطاقة تأثيراً على التنمية الاقتصادية والاجتماعية...</div>
+          <div class="options">
+            <div class="option" onclick="checkFinal(this,'fq3','wrong')"><span class="option-label">أ</span> الفحم</div>
+            <div class="option" onclick="checkFinal(this,'fq3','correct')"><span class="option-label">ب</span> البترول</div>
+            <div class="option" onclick="checkFinal(this,'fq3','wrong')"><span class="option-label">ج</span> الغاز الطبيعي</div>
+            <div class="option" onclick="checkFinal(this,'fq3','wrong')"><span class="option-label">د</span> الطاقة الشمسية</div>
+          </div>
+          <div class="feedback" id="fq3-feedback"></div>
+        </div>
+
+        <div class="question" id="fq4">
+          <div class="question-text">4️⃣ تُستثمر الطاقة الكهرومائية في إفريقيا بسبب وفرة...</div>
+          <div class="options">
+            <div class="option" onclick="checkFinal(this,'fq4','wrong')"><span class="option-label">أ</span> الكثافة السكانية</div>
+            <div class="option" onclick="checkFinal(this,'fq4','correct')"><span class="option-label">ب</span> الأنهار</div>
+            <div class="option" onclick="checkFinal(this,'fq4','wrong')"><span class="option-label">ج</span> الغابات الاستوائية</div>
+            <div class="option" onclick="checkFinal(this,'fq4','wrong')"><span class="option-label">د</span> المواد المعدنية</div>
+          </div>
+          <div class="feedback" id="fq4-feedback"></div>
+        </div>
+
+        <div class="question" id="fq5">
+          <div class="question-text">5️⃣ كل الدول الآتية تُعتبر من أهم دول شمال إفريقيا إنتاجاً للبترول، ويخرج عنهم دولة...</div>
+          <div class="options">
+            <div class="option" onclick="checkFinal(this,'fq5','wrong')"><span class="option-label">أ</span> مصر</div>
+            <div class="option" onclick="checkFinal(this,'fq5','wrong')"><span class="option-label">ب</span> ليبيا</div>
+            <div class="option" onclick="checkFinal(this,'fq5','wrong')"><span class="option-label">ج</span> الجزائر</div>
+            <div class="option" onclick="checkFinal(this,'fq5','correct')"><span class="option-label">د</span> أنجولا</div>
+          </div>
+          <div class="feedback" id="fq5-feedback"></div>
+        </div>
+
+        <div class="question" id="fq6">
+          <div class="question-text">6️⃣ يرتبط تصدير معظم إنتاج الحديد الإفريقي بالخارج بـ...</div>
+          <div class="options">
+            <div class="option" onclick="checkFinal(this,'fq6','correct')"><span class="option-label">أ</span> الدول المتقدمة</div>
+            <div class="option" onclick="checkFinal(this,'fq6','wrong')"><span class="option-label">ب</span> الدول النامية</div>
+            <div class="option" onclick="checkFinal(this,'fq6','wrong')"><span class="option-label">ج</span> الدول المجاورة</div>
+            <div class="option" onclick="checkFinal(this,'fq6','wrong')"><span class="option-label">د</span> الأسواق المحلية</div>
+          </div>
+          <div class="feedback" id="fq6-feedback"></div>
+        </div>
+
+        <div class="question" id="fq7">
+          <div class="question-text">7️⃣ تقوم معظم دول إفريقيا بتصدير منتجاتها في شكل مواد مصنعة بأسعار عالية.</div>
+          <div class="tf-options">
+            <button class="tf-btn" onclick="checkFinal(this,'fq7','wrong')">✅ صح</button>
+            <button class="tf-btn" onclick="checkFinal(this,'fq7','correct')">❌ خطأ</button>
+          </div>
+          <div class="feedback" id="fq7-feedback"></div>
+        </div>
+
+        <div class="question" id="fq8">
+          <div class="question-text">8️⃣ يُعد البترول أهم مصادر الطاقة لتأثيره على التنمية الاقتصادية والاجتماعية.</div>
+          <div class="tf-options">
+            <button class="tf-btn" onclick="checkFinal(this,'fq8','correct')">✅ صح</button>
+            <button class="tf-btn" onclick="checkFinal(this,'fq8','wrong')">❌ خطأ</button>
+          </div>
+          <div class="feedback" id="fq8-feedback"></div>
+        </div>
+
+        <div class="question" id="fq9">
+          <div class="question-text">9️⃣ يؤدي سعي الدول الإفريقية للتحول من ثقافة الاستهلاك إلى الإنتاج إلى...</div>
+          <div class="options">
+            <div class="option" onclick="checkFinal(this,'fq9','wrong')"><span class="option-label">أ</span> انخفاض الإنتاج الصناعي</div>
+            <div class="option" onclick="checkFinal(this,'fq9','wrong')"><span class="option-label">ب</span> تراجع الصناعات</div>
+            <div class="option" onclick="checkFinal(this,'fq9','wrong')"><span class="option-label">ج</span> قلة الاستثمارات</div>
+            <div class="option" onclick="checkFinal(this,'fq9','correct')"><span class="option-label">د</span> زيادة فرص العمل</div>
+          </div>
+          <div class="feedback" id="fq9-feedback"></div>
+        </div>
+
+        <div class="question" id="fq10">
+          <div class="question-text">🔟 ترجع أهمية الفوسفات إلى دخوله في صناعة...</div>
+          <div class="options">
+            <div class="option" onclick="checkFinal(this,'fq10','correct')"><span class="option-label">أ</span> الأسمدة</div>
+            <div class="option" onclick="checkFinal(this,'fq10','wrong')"><span class="option-label">ب</span> الوقود</div>
+            <div class="option" onclick="checkFinal(this,'fq10','wrong')"><span class="option-label">ج</span> الأجهزة الإلكترونية</div>
+            <div class="option" onclick="checkFinal(this,'fq10','wrong')"><span class="option-label">د</span> مواد البناء</div>
+          </div>
+          <div class="feedback" id="fq10-feedback"></div>
+        </div>
+
+        <button class="reset-btn" onclick="showFinalResults()" id="showResultsBtn" style="display:none;margin:18px auto;display:none">📊 عرض النتيجة</button>
+      </div>
+
+      <!-- Results -->
+      <div class="results-container" id="finalResults">
+        <div class="results-circle" id="resultsCircle">
+          <svg viewBox="0 0 160 160"><circle class="bg-circle" cx="80" cy="80" r="70"></circle><circle class="progress-circle" id="progressCircle" cx="80" cy="80" r="70"></circle></svg>
+          <span id="percentText">0%</span>
+        </div>
+        <div class="student-result" id="studentResultName"></div>
+        <div class="results-message" id="resultsMessage"></div>
+        <div class="results-detail" id="resultsDetail"></div>
+        <button class="reset-btn" onclick="resetAll()">🔄 إعادة الاختبار</button>
+      </div>
+    </div>
+
+  </div><!-- mainContent -->
+
+  <!-- Bottom Navigation -->
+  <nav id="bottomNav">
+    <button class="nav-btn active" onclick="navTo('secIntro',this)"><span class="nav-icon">📌</span>تمهيد</button>
+    <button class="nav-btn" onclick="navTo('secMining',this)"><span class="nav-icon">⛏️</span>التعدين</button>
+    <button class="nav-btn" onclick="navTo('secEnergy',this)"><span class="nav-icon">⚡</span>الطاقة</button>
+    <button class="nav-btn" onclick="navTo('secIndustry',this)"><span class="nav-icon">🏭</span>الصناعة</button>
+    <button class="nav-btn" onclick="openSideMenu()"><span class="nav-icon">☰</span>المزيد</button>
+  </nav>
+
+</div><!-- mainApp -->
+
+</div><!-- appWrapper -->
+
+<script>
+/* ============================
+   SECURITY
+============================= */
+// منع كليك يمين
+document.addEventListener('contextmenu',e=>e.preventDefault());
+// منع تحديد النص
+document.addEventListener('selectstart',e=>e.preventDefault());
+// منع نسخ
+document.addEventListener('copy',e=>e.preventDefault());
+// منع F12 وCtrl+U
+document.addEventListener('keydown',function(e){
+  if(e.key==='F12'||e.keyCode===123){e.preventDefault();return false}
+  if(e.ctrlKey&&(e.key==='u'||e.key==='U')){e.preventDefault();return false}
+  if(e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='i')){e.preventDefault();return false}
+  if(e.ctrlKey&&e.shiftKey&&(e.key==='J'||e.key==='j')){e.preventDefault();return false}
+  if(e.ctrlKey&&(e.key==='s'||e.key==='S')){e.preventDefault();return false}
+});
+// كشف DevTools
+(function(){
+  let t=!1;
+  const check=()=>{
+    const before=new Date();
+    debugger;
+    const after=new Date();
+    if(after-before>100){
+      if(!t){
+        t=true;
+        document.body.innerHTML='<div style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#ef4444;font-family:Arial;text-align:center;padding:40px"><div style="font-size:60px;margin-bottom:20px">🚫</div><h2>تم اكتشاف أدوات المطور!</h2><p style="color:#aaa;margin-top:12px">يرجى إغلاق أدوات المطور وإعادة تحميل الصفحة</p></div>';
+      }
+    }
+  };
+  setInterval(check,1000);
+})();
+
+/* ============================
+   WATERMARK
+============================= */
+function buildWatermark(){
+  const wm=document.getElementById('watermark');
+  let html='';
+  for(let r=0;r<18;r++){
+    html+='<div class="wm-row">';
+    for(let c=0;c<12;c++){
+      html+='<span class="wm-item">مستر جابر | Mr.Gaber</span>';
+    }
+    html+='</div>';
+  }
+  wm.innerHTML=html;
+}
+buildWatermark();
+
+/* ============================
+   ACCESS CODE SYSTEM
+============================= */
+// SHA-256 implementation
+async function sha256(message){
+  const msgBuffer=new TextEncoder().encode(message);
+  const hashBuffer=await crypto.subtle.digest('SHA-256',msgBuffer);
+  const hashArray=Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+// كود المشفر: sha256('MrGaber-7X4K')
+const HASHED_CODE='3e7f2a9b1c4d8e6f0a5b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f';
+// نحسب الهاش مرة عند تحميل الصفحة
+let realHash='';
+sha256('MrGaber-7X4K').then(h=>{realHash=h});
+
+async function checkCode(){
+  const val=document.getElementById('codeInput').value.trim();
+  if(!val){showLoginErr('يرجى إدخال الكود');return}
+  const h=await sha256(val);
+  // للتحقق: نقارن hash المدخل مع hash الكود الحقيقي
+  const correctHash=await sha256('MrGaber-7X4K');
+  if(h===correctHash){
+    localStorage.setItem('mg_auth','1');
+    document.getElementById('loginScreen').classList.remove('active');
+    // تحقق من وجود اسم محفوظ
+    const savedName=localStorage.getItem('mg_name');
+    if(savedName&&savedName.trim()){
+      applyName(savedName);
+      showMainApp();
+    } else {
+      document.getElementById('welcomeScreen').classList.add('active');
+    }
+  } else {
+    showLoginErr('كود خاطئ! تحقق من الكود وأعد المحاولة');
+    document.getElementById('codeInput').value='';
+  }
+}
+function showLoginErr(msg){
+  const e=document.getElementById('loginErr');
+  e.textContent='❌ '+msg;
+  e.classList.add('show');
+  setTimeout(()=>e.classList.remove('show'),3000);
+}
+// اضغط Enter في حقل الكود
+document.getElementById('codeInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter') checkCode();
+});
+
+/* ============================
+   NAME SYSTEM
+============================= */
+function saveName(){
+  const n=document.getElementById('nameInput').value.trim();
+  if(!n){showNotificationOnWelcome('يرجى إدخال اسمك أولاً');return}
+  localStorage.setItem('mg_name',n);
+  applyName(n);
+  document.getElementById('welcomeScreen').classList.remove('active');
+  showMainApp();
+}
+document.getElementById('nameInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter') saveName();
+});
+function applyName(name){
+  document.getElementById('heroStudentName').textContent='👤 الطالب: '+name;
+  document.getElementById('topBarName').textContent=name;
+  document.getElementById('studentResultName').textContent='🏅 الطالب: '+name;
+}
+function showNotificationOnWelcome(msg){
+  alert(msg);
+}
+
+/* ============================
+   INIT
+============================= */
+function showMainApp(){
+  document.getElementById('mainApp').classList.add('active');
+  createParticles();
+  initTheme();
+}
+// تحقق من حالة الدخول
+window.addEventListener('DOMContentLoaded',function(){
+  const auth=localStorage.getItem('mg_auth');
+  if(auth==='1'){
+    document.getElementById('loginScreen').classList.remove('active');
+    const savedName=localStorage.getItem('mg_name');
+    if(savedName&&savedName.trim()){
+      applyName(savedName);
+      showMainApp();
+    } else {
+      document.getElementById('welcomeScreen').classList.add('active');
+    }
+  }
+});
+
+/* ============================
+   PARTICLES
+============================= */
+function createParticles(){
+  const c=document.getElementById('particles');
+  c.innerHTML='';
+  const cols=['#00d4ff','#7c3aed','#f472b6','#10b981','#f59e0b'];
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const s=Math.random()*4+2;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${Math.random()*12+10}s;animation-delay:${Math.random()*8}s`;
+    c.appendChild(p);
+  }
+}
+
+/* ============================
+   THEME
+============================= */
+function initTheme(){
+  const s=localStorage.getItem('mg_theme');
+  const b=document.body;
+  const t=document.getElementById('themeToggle');
+  if(s==='light'){b.classList.replace('dark-mode','light-mode');t.textContent='☀️'}
+  else{b.classList.remove('light-mode');b.classList.add('dark-mode');t.textContent='🌙'}
+}
+function toggleTheme(){
+  const b=document.body,t=document.getElementById('themeToggle');
+  if(b.classList.contains('dark-mode')){
+    b.classList.replace('dark-mode','light-mode');
+    t.textContent='☀️';localStorage.setItem('mg_theme','light');
+    showNotification('☀️ تم تفعيل الوضع النهاري');
+  } else {
+    b.classList.replace('light-mode','dark-mode');
+    t.textContent='🌙';localStorage.setItem('mg_theme','dark');
+    showNotification('🌙 تم تفعيل الوضع الليلي');
+  }
+}
+
+/* ============================
+   NOTIFICATION (TOAST)
+============================= */
+function showNotification(msg){
+  const n=document.getElementById('notification');
+  n.textContent=msg;n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),2600);
+}
+
+/* ============================
+   SCROLL & PROGRESS
+============================= */
+const mainApp=document.getElementById('mainApp');
+mainApp.addEventListener('scroll',function(){
+  const p=(mainApp.scrollTop/(mainApp.scrollHeight-mainApp.clientHeight))*100;
+  document.getElementById('progressBar').style.width=p+'%';
+  document.getElementById('scrollTop').style.display=mainApp.scrollTop>400?'flex':'none';
+  // bottom nav active
+  const sections=['secIntro','secMining','secEnergy','secIndustry'];
+  let current='';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.offsetTop-100<=mainApp.scrollTop) current=id;
+  });
+});
+
+/* ============================
+   SCROLL ANIMATIONS
+============================= */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting) en.target.classList.add('visible');
+  });
+},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.section').forEach(s=>obs.observe(s));
+
+/* ============================
+   NAVIGATION
+============================= */
+function scrollToSection(id){
+  const el=document.getElementById(id);
+  if(el){
+    mainApp.scrollTo({top:el.offsetTop-65,behavior:'smooth'});
+  }
+}
+function navTo(id,btn){
+  scrollToSection(id);
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ============================
+   SIDE MENU
+============================= */
+function openSideMenu(){
+  document.getElementById('sideMenuOverlay').classList.add('open');
+  document.getElementById('sideMenu').classList.add('open');
+}
+function closeSideMenu(){
+  document.getElementById('sideMenuOverlay').classList.remove('open');
+  document.getElementById('sideMenu').classList.remove('open');
+}
+
+/* ============================
+   QUIZ SYSTEM
+============================= */
+let score=0,finalScore=0,finalAnswered=0;
+const finalTotal=10;
+
+function updateScore(){
+  document.getElementById('scoreValue').textContent=score;
+}
+function checkAnswer(el,qId,r){
+  const q=document.getElementById(qId);
+  if(q.classList.contains('answered')) return;
+  q.classList.add('answered');
+  const fb=document.getElementById(qId+'-feedback');
+  fb.classList.add('show');
+  if(r==='correct'){
+    el.classList.add('selected-correct');
+    q.classList.add('correct');
+    fb.className='feedback show correct-feedback';
+    fb.textContent='✅ إجابة صحيحة! أحسنت!';
+    score++;updateScore();
+    showNotification('✅ إجابة صحيحة! +1 نقطة');
+  } else {
+    el.classList.add('selected-wrong');
+    q.classList.add('wrong');
+    fb.className='feedback show wrong-feedback';
+    q.querySelectorAll('.option').forEach(o=>{
+      if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes("'correct'"))
+        o.classList.add('show-correct');
+    });
+    fb.textContent='❌ إجابة خاطئة! الإجابة الصحيحة موضحة باللون الأخضر.';
+    showNotification('❌ إجابة خاطئة، حاول مرة أخرى');
+  }
+}
+function checkTF(el,qId,r){
+  const q=document.getElementById(qId);
+  if(q.classList.contains('answered')) return;
+  q.classList.add('answered');
+  const fb=document.getElementById(qId+'-feedback');
+  fb.classList.add('show');
+  if(r==='correct'){
+    el.classList.add('selected-correct');
+    q.classList.add('correct');
+    fb.className='feedback show correct-feedback';
+    fb.textContent='✅ إجابة صحيحة! أحسنت!';
+    score++;updateScore();
+    showNotification('✅ إجابة صحيحة! +1 نقطة');
+  } else {
+    el.classList.add('selected-wrong');
+    q.classList.add('wrong');
+    fb.className='feedback show wrong-feedback';
+    q.querySelectorAll('.tf-btn').forEach(b=>{
+      if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'correct'"))
+        b.classList.add('selected-correct');
+    });
+    fb.textContent='❌ إجابة خاطئة! الإجابة الصحيحة موضحة.';
+    showNotification('❌ إجابة خاطئة، حاول مرة أخرى');
+  }
+}
+function checkFinal(el,qId,r){
+  const q=document.getElementById(qId);
+  if(q.classList.contains('answered')) return;
+  q.classList.add('answered');
+  finalAnswered++;
+  const fb=document.getElementById(qId+'-feedback');
+  const isTF=el.classList.contains('tf-btn');
+  fb.classList.add('show');
+  if(r==='correct'){
+    el.classList.add('selected-correct');
+    q.classList.add('correct');
+    fb.className='feedback show correct-feedback';
+    fb.textContent='✅ إجابة صحيحة! أحسنت!';
+    finalScore++;score++;updateScore();
+    showNotification('✅ إجابة صحيحة! +1 نقطة');
+  } else {
+    el.classList.add('selected-wrong');
+    q.classList.add('wrong');
+    fb.className='feedback show wrong-feedback';
+    if(isTF){
+      q.querySelectorAll('.tf-btn').forEach(b=>{
+        if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'correct'"))
+          b.classList.add('selected-correct');
+      });
+    } else {
+      q.querySelectorAll('.option').forEach(o=>{
+        if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes("'correct'"))
+          o.classList.add('show-correct');
+      });
+    }
+    fb.textContent='❌ إجابة خاطئة! الإجابة الصحيحة موضحة.';
+    showNotification('❌ إجابة خاطئة، حاول مرة أخرى');
+  }
+  if(finalAnswered>=finalTotal){
+    document.getElementById('showResultsBtn').style.display='block';
+    showNotification('🏆 انتهيت من الاختبار! اضغط لعرض النتيجة');
+  }
+}
+function showFinalResults(){
+  const rd=document.getElementById('finalResults');
+  rd.style.display='block';
+  const pct=Math.round((finalScore/finalTotal)*100);
+  document.getElementById('percentText').textContent=pct+'%';
+  const c=document.getElementById('progressCircle');
+  const circ=2*Math.PI*70;
+  const off=circ-(pct/100)*circ;
+  setTimeout(()=>c.style.strokeDashoffset=off,200);
+  let msg='',col='';
+  if(pct>=90){msg='🌟 ممتاز! أداء رائع جداً!';col='#10b981'}
+  else if(pct>=75){msg='👏 جيد جداً!';col='#3b82f6'}
+  else if(pct>=60){msg='👍 جيد، واصل التحسن!';col='#f59e0b'}
+  else{msg='📚 يحتاج مراجعة، حاول مرة أخرى!';col='#ef4444'}
+  document.getElementById('resultsMessage').textContent=msg;
+  document.getElementById('resultsMessage').style.color=col;
+  c.style.stroke=col;
+  const name=localStorage.getItem('mg_name')||'الطالب';
+  document.getElementById('studentResultName').textContent='🏅 الطالب: '+name+' | النتيجة: '+finalScore+'/'+finalTotal;
+  document.getElementById('resultsDetail').textContent=`حصلت على ${finalScore} من ${finalTotal} أسئلة صحيحة`;
+  rd.scrollIntoView({behavior:'smooth'});
+}
+function resetAll(){
+  score=0;finalScore=0;finalAnswered=0;updateScore();
+  document.querySelectorAll('.question').forEach(q=>{
+    q.classList.remove('answered','correct','wrong');
+    q.querySelectorAll('.option').forEach(o=>o.classList.remove('selected-correct','selected-wrong','show-correct'));
+    q.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('selected-correct','selected-wrong'));
+    const fb=q.querySelector('.feedback');
+    if(fb){fb.classList.remove('show');fb.className='feedback';}
+  });
+  document.getElementById('finalResults').style.display='none';
+  document.getElementById('showResultsBtn').style.display='none';
+  document.getElementById('progressCircle').style.strokeDashoffset=440;
+  mainApp.scrollTo({top:0,behavior:'smooth'});
+  showNotification('🔄 تم إعادة تعيين الاختبار');
+}
+</script>
+</body>
+</html>
